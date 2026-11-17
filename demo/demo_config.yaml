@@ -1,0 +1,25 @@
+heartbeat_dir: heartbeats
+poll_interval: 3
+
+alerts:
+  stdout: true
+  macos_notification: false
+
+backoff:
+  initial_delay: 2
+  multiplier: 2
+  max_delay: 16
+  max_restarts: 3
+
+jobs:
+  - name: healthy_job
+    command: "python3 demo/healthy_job.py heartbeats"
+    max_stale_seconds: 8
+
+  - name: dying_job
+    command: "python3 demo/dying_job.py heartbeats"
+    max_stale_seconds: 8
+
+  - name: hanging_job
+    command: "python3 demo/hanging_job.py heartbeats"
+    max_stale_seconds: 8
